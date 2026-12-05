@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import os
 from pathlib import Path
 from typing import Any
 
@@ -281,6 +282,11 @@ def _render_evidence_card(item: dict[str, Any], lang: str, translations: dict[st
     )
 
 
+def _is_live_checks_allowed() -> bool:
+    """Return True only when ALLOW_LIVE_CHECKS is explicitly enabled via env var."""
+    return os.environ.get("ALLOW_LIVE_CHECKS", "false").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def _run_and_store_analysis(
     text_to_analyze: str,
     live_checks: bool,
@@ -298,7 +304,8 @@ def _run_and_store_analysis(
         return result
     except Exception as exc:
         st.session_state.pop("last_result", None)
-        st.error(f"Couldn't analyze this. Treat it with caution. ({exc})")
+        # Never echo user message text or image payloads in error messages.
+        st.error(f"Couldn't analyze this. Treat it with caution. ({type(exc).__name__})")
         return None
 
 
@@ -469,25 +476,37 @@ def main() -> None:
 
         st.divider()
         st.subheader("Network & Domain Checks")
-        live_checks = st.toggle(
-            "Run live domain checks",
-            value=False,
-            help=(
-                "Off by default for fast, offline-safe demos. Warning: enabling live checks contacts "
-                "the link's server, which can alert a suspicious site's owner."
-            ),
-        )
-        if not live_checks:
-            st.caption("Mode: Offline + Cached Demo Fixtures (`SAMPLE DATA`)")
+        allow_live = _is_live_checks_allowed()
+        if allow_live:
+            live_checks = st.toggle(
+                "Run live domain checks",
+                value=False,
+                help=(
+                    "Off by default for fast, offline-safe demos. Warning: enabling live checks contacts "
+                    "the link's server, which can alert a suspicious site's owner."
+                ),
+            )
+            if not live_checks:
+                st.caption("Mode: Offline + Cached Demo Fixtures (`SAMPLE DATA`)")
+            else:
+                st.caption("Mode: Live RDAP, TLS, and capped redirects (8s max)")
         else:
-            st.caption("Mode: Live RDAP, TLS, and capped redirects (8s max)")
+            live_checks = False
+            st.caption("Live checks disabled in this public demo (`ALLOW_LIVE_CHECKS=false`).")
+            st.caption("Mode: Offline + Cached Demo Fixtures (`SAMPLE DATA`)")
 
         st.divider()
         st.subheader("Helpline (India)")
         st.markdown("**Cybercrime Helpline:** `1930`")
         st.markdown("**Portal:** `cybercrime.gov.in`")
 
-    mode_badge = "Live Probes ON (8s cap)" if live_checks else "Offline + Sample Cache"
+    if not allow_live:
+        mode_badge = "Public Demo (Live Checks Disabled)"
+    elif live_checks:
+        mode_badge = "Live Probes ON (8s cap)"
+    else:
+        mode_badge = "Offline + Sample Cache"
+
     st.markdown(
         f"""
         <div class="win10-titlebar">
@@ -501,11 +520,17 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    with st.expander("Privacy & Data Handling", expanded=False):
-        st.write(
-            "Your message is analyzed on this machine and not stored. "
+    if not allow_live:
+        privacy_text = (
+            "Your message is sent to this server, analyzed in memory and not stored. "
+            "Live checks are disabled in this public demo."
+        )
+    else:
+        privacy_text = (
+            "Your message is sent to this server, analyzed in memory and not stored. "
             "If live checks are ON, only the domain names are looked up (RDAP and a request to the link's server)."
         )
+    st.info(privacy_text)
 
     if lang in {"hi", "kn"} and lang_pack.get("needs_native_review"):
         st.warning(
@@ -680,6 +705,12 @@ def main() -> None:
 
     st.divider()
     st.caption(translate_ui_text("disclaimer", lang=lang, translations=translations))
+    if not allow_live:
+        st.caption(
+            "Why live checks are off: Outbound RDAP, TLS, and HTTP probes are disabled in this public demo "
+            "so the hosted server cannot be used to scan third-party URLs or alert untrusted site owners; "
+            "offline checks and fictional SAMPLE DATA demo fixtures remain active."
+        )
 
 
 if __name__ == "__main__":

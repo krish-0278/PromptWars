@@ -14,8 +14,8 @@ from urllib.parse import parse_qs, unquote_plus, urlparse
 
 import tldextract
 
-# Offline-only TLD extractor so tests and demos never stall fetching suffix lists.
-_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
+# Offline-only TLD extractor with disk cache disabled (safe for read-only hosted FS).
+_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=False)
 
 SHORTENED_DOMAINS = frozenset(
     {
