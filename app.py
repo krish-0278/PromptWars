@@ -1,13 +1,16 @@
-"""ScamShield Streamlit UI (Steps 7–9)."""
+"""ScamShield Streamlit UI (Hardened Demo — Steps 7–11)."""
 
 from __future__ import annotations
 
 import html
+from pathlib import Path
 from typing import Any
 
 import streamlit as st
 
 from src.media_extractor import (
+    DEMO_QR_DIR,
+    DEMO_QR_SPECS,
     MAX_UPLOAD_BYTES,
     decode_qr_from_bytes,
     extract_text_ocr_from_bytes,
@@ -172,12 +175,18 @@ def _render_analysis_results(
     lang: str,
     translations: dict[str, Any],
 ) -> None:
-    with st.spinner("Analyzing message, entities, brands, and domain evidence (8s max)..."):
-        result = score_risk(
-            text_to_analyze,
-            live_domain_checks=live_checks,
-            time_budget_seconds=8.0,
+    try:
+        with st.spinner("Analyzing message, entities, brands, and domain evidence (8s max)..."):
+            result = score_risk(
+                text_to_analyze,
+                live_domain_checks=live_checks,
+                time_budget_seconds=8.0,
+            )
+    except Exception as exc:
+        st.error(
+            f"Couldn't analyze this. Treat it with caution. ({exc})"
         )
+        return
 
     _render_verdict_banner(
         result["score"],
@@ -239,7 +248,11 @@ def _render_analysis_results(
 
 
 def main() -> None:
-    translations = load_translations()
+    try:
+        translations = load_translations()
+    except Exception as exc:
+        st.error(f"Could not load translations file (`src/translations.json`): {exc}")
+        return
 
     st.title("🛡️ ScamShield")
     st.caption("Detect suspicious messages, links, and QR codes before you click, scan, or pay.")
@@ -271,9 +284,9 @@ def main() -> None:
             ),
         )
         if not live_checks:
-            st.caption("Using cached demo entries (`SAMPLE DATA`) and offline checks when OFF.")
+            st.caption("Mode: **Offline + Cached Demo Fixtures (`SAMPLE DATA`)**")
         else:
-            st.caption("Live RDAP, TLS, and capped redirect probes enabled (8s overall budget).")
+            st.caption("Mode: **Live RDAP, TLS, and capped redirects (8s max)**")
 
     if lang in {"hi", "kn"} and lang_pack.get("needs_native_review"):
         st.warning(
@@ -291,6 +304,10 @@ def main() -> None:
             if DEMO_EXAMPLES.get(choice):
                 st.session_state["message_input"] = DEMO_EXAMPLES[choice]
 
+        def _clear_input() -> None:
+            st.session_state["message_input"] = ""
+            st.session_state["demo_selector"] = "— Select a demo example —"
+
         st.selectbox(
             "Load demo example",
             list(DEMO_EXAMPLES.keys()),
@@ -305,7 +322,13 @@ def main() -> None:
             placeholder="Example: URGENT! Your SBI KYC is pending. Update at https://sbi-kyc-update.xyz/verify",
         )
 
-        if st.button("Analyze Message / Link", type="primary", use_container_width=True):
+        btn_col1, btn_col2 = st.columns([4, 1])
+        with btn_col1:
+            analyze_clicked = st.button("Analyze Message / Link", type="primary", use_container_width=True)
+        with btn_col2:
+            st.button("Clear", on_click=_clear_input, use_container_width=True)
+
+        if analyze_clicked:
             if not user_input.strip():
                 st.warning("Please paste a message or link (or load a demo example) first.")
             else:
@@ -327,28 +350,47 @@ def main() -> None:
                 translate_reason("ocr_unavailable", {}, lang=lang, translations=translations)
             )
 
+        demo_qr_labels = {"— Upload your own image below —": None}
+        for fname, (_, desc) in DEMO_QR_SPECS.items():
+            fpath = Path(DEMO_QR_DIR) / fname
+            if fpath.exists():
+                demo_qr_labels[f"{fname} — {desc}"] = fpath
+
+        selected_qr_label = (
+            st.selectbox("Or try a built-in demo QR image", list(demo_qr_labels.keys()))
+            if mode == "QR Code Image"
+            else "— Upload your own image below —"
+        )
+        demo_qr_path = demo_qr_labels.get(selected_qr_label)
+
         uploaded = st.file_uploader(
             "Upload PNG or JPG image",
             type=["png", "jpg", "jpeg"],
             accept_multiple_files=False,
         )
 
+        image_bytes: bytes | None = None
+        image_name = ""
         if uploaded is not None:
-            # Check file size BEFORE reading full file bytes into memory
             if uploaded.size > MAX_UPLOAD_BYTES:
                 mb_limit = MAX_UPLOAD_BYTES // (1024 * 1024)
                 st.error(f"File exceeds the {mb_limit} MB size limit.")
             else:
-                file_bytes = uploaded.getvalue()
-                if mode == "QR Code Image":
-                    qr_res = decode_qr_from_bytes(file_bytes, filename=uploaded.name)
+                image_bytes = uploaded.getvalue()
+                image_name = uploaded.name
+        elif demo_qr_path is not None:
+            image_bytes = demo_qr_path.read_bytes()
+            image_name = demo_qr_path.name
+
+        if image_bytes is not None:
+            if mode == "QR Code Image":
+                with st.spinner("Decoding QR code safely in memory..."):
+                    qr_res = decode_qr_from_bytes(image_bytes, filename=image_name)
+                if qr_res["status"] in {"ok", "multiple"}:
+                    st.image(image_bytes, caption=f"Scanned QR: {image_name}", width=200)
                     if qr_res["status"] == "ok":
                         st.success(translate_reason("qr_decoded_single", {}, lang=lang, translations=translations))
-                        st.markdown("**Decoded QR Content (Untrusted — Not Auto-Opened):**")
-                        combined_payload = "\n".join(qr_res["payloads"])
-                        st.code(combined_payload, language=None)
-                        _render_analysis_results(combined_payload, live_checks, lang=lang, translations=translations)
-                    elif qr_res["status"] == "multiple":
+                    else:
                         st.warning(
                             translate_reason(
                                 "qr_decoded_multiple",
@@ -357,31 +399,32 @@ def main() -> None:
                                 translations=translations,
                             )
                         )
-                        st.markdown("**Decoded QR Content (Untrusted — Not Auto-Opened):**")
-                        combined_payload = "\n".join(qr_res["payloads"])
-                        st.code(combined_payload, language=None)
-                        _render_analysis_results(combined_payload, live_checks, lang=lang, translations=translations)
-                    elif qr_res["status"] == "blurry":
-                        st.warning(translate_reason("qr_blurry", {}, lang=lang, translations=translations))
-                    elif qr_res["status"] == "not_found":
-                        st.warning(translate_reason("qr_not_found", {}, lang=lang, translations=translations))
-                    else:
-                        st.warning(qr_res["message"])
+                    st.markdown("**Decoded QR Content (Untrusted — Not Auto-Opened):**")
+                    combined_payload = "\n".join(qr_res["payloads"])
+                    st.code(combined_payload, language=None)
+                    _render_analysis_results(combined_payload, live_checks, lang=lang, translations=translations)
+                elif qr_res["status"] == "blurry":
+                    st.warning(translate_reason("qr_blurry", {}, lang=lang, translations=translations))
+                elif qr_res["status"] == "not_found":
+                    st.warning(translate_reason("qr_not_found", {}, lang=lang, translations=translations))
                 else:
-                    ocr_res = extract_text_ocr_from_bytes(file_bytes, filename=uploaded.name)
-                    if ocr_res["status"] == "ok":
-                        st.success(ocr_res["message"])
-                        edited_ocr = st.text_area(
-                            "Extracted screenshot text (verify before analyzing):",
-                            value=ocr_res["text"],
-                            height=120,
-                        )
-                        if st.button("Analyze Extracted Screenshot Text", type="primary"):
-                            _render_analysis_results(edited_ocr, live_checks, lang=lang, translations=translations)
-                    elif ocr_res["status"] == "unavailable":
-                        st.warning(translate_reason("ocr_unavailable", {}, lang=lang, translations=translations))
-                    else:
-                        st.warning(ocr_res["message"])
+                    st.warning(qr_res["message"])
+            else:
+                with st.spinner("Reading screenshot text safely in memory..."):
+                    ocr_res = extract_text_ocr_from_bytes(image_bytes, filename=image_name)
+                if ocr_res["status"] == "ok":
+                    st.success(ocr_res["message"])
+                    edited_ocr = st.text_area(
+                        "Extracted screenshot text (verify before analyzing):",
+                        value=ocr_res["text"],
+                        height=120,
+                    )
+                    if st.button("Analyze Extracted Screenshot Text", type="primary"):
+                        _render_analysis_results(edited_ocr, live_checks, lang=lang, translations=translations)
+                elif ocr_res["status"] == "unavailable":
+                    st.warning(translate_reason("ocr_unavailable", {}, lang=lang, translations=translations))
+                else:
+                    st.warning(ocr_res["message"])
 
     st.divider()
     st.caption(f"⚠️ {translate_ui_text('disclaimer', lang=lang, translations=translations)}")

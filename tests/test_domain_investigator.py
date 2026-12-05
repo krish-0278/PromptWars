@@ -131,6 +131,7 @@ def test_cache_persists_timestamp_and_marks_sample_data(tmp_path):
     res = di.investigate_url(
         {"url": "https://sbi-kyc-alert.xyz/verify", "domain": "sbi-kyc-alert.xyz", "tld": "xyz", "confidence": "high"},
         cache_path=cache_file,
+        allow_network=False,
     )
     assert res["from_cache"] is True
     assert res["is_sample_data"] is True
@@ -185,3 +186,73 @@ def test_rdap_blocks_non_https_redirect_and_caps_redirects():
         res_capped = di.check_domain_age_rdap("example.com")
     assert res_capped["status"] == "unknown"
     assert "maximum of 3 redirects" in res_capped["reason"]
+
+
+def test_sample_cache_fallback_used_when_runtime_cache_missing(tmp_path):
+    missing_runtime_cache = tmp_path / "missing_cache.json"
+    with (
+        patch("src.domain_investigator.DEFAULT_CACHE_PATH", missing_runtime_cache),
+        patch("src.domain_investigator.SAMPLE_CACHE_FALLBACK_PATH", di.Path("data/sample_domain_cache.json")),
+    ):
+        res = di.investigate_url(
+            {"url": "https://sbi-kyc-update.xyz/verify", "domain": "sbi-kyc-update.xyz", "tld": "xyz", "confidence": "high"},
+            cache_path=missing_runtime_cache,
+            allow_network=False,
+        )
+    assert res["from_cache"] is True
+    assert res["is_sample_data"] is True
+    assert res["data_label"] == "SAMPLE DATA"
+
+
+def test_live_mode_takes_precedence_over_sample_cache_and_unknown_domain_never_uses_sample(tmp_path):
+    cache_file = tmp_path / "cache.json"
+    cache_file.write_text(
+        json.dumps(
+            {
+                "https://sbi-kyc-update.xyz/verify": {
+                    "url": "https://sbi-kyc-update.xyz/verify",
+                    "domain": "sbi-kyc-update.xyz",
+                    "tld": "xyz",
+                    "is_suspicious_tld": True,
+                    "network_status": "checked",
+                    "domain_age": {"status": "ok", "age_days": 4, "registered_at": "2026-12-01T00:00:00+00:00", "reason": None},
+                    "ssl": {"status": "valid", "issuer": "ZeroSSL", "days_until_expiry": 86, "reason": None},
+                    "redirects": {"status": "ok", "chain": [], "final_url": "https://sbi-kyc-update.xyz/verify", "redirect_count": 0, "reason": None},
+                    "is_sample_data": True,
+                    "data_label": "SAMPLE DATA",
+                    "cached_at": "2026-12-05T05:30:00+00:00",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # 1. In live mode (allow_network=True), real lookup runs instead of returning SAMPLE DATA
+    with (
+        patch("src.domain_investigator.resolve_and_validate_host", return_value=(True, ["93.184.216.34"], None)),
+        patch("src.domain_investigator.check_domain_age_rdap", return_value={"status": "ok", "age_days": 120, "registered_at": "2026-08-01T00:00:00+00:00", "reason": None}),
+        patch("src.domain_investigator.check_ssl_certificate", return_value={"status": "valid", "issuer": "Live CA", "days_until_expiry": 60, "reason": None}),
+        patch("src.domain_investigator.check_redirect_chain", return_value={"status": "ok", "chain": [], "final_url": "https://sbi-kyc-update.xyz/verify", "redirect_count": 0, "reason": None}),
+    ):
+        live_res = di.investigate_url(
+            {"url": "https://sbi-kyc-update.xyz/verify", "domain": "sbi-kyc-update.xyz", "tld": "xyz", "confidence": "high"},
+            cache_path=cache_file,
+            allow_network=True,
+        )
+    assert live_res["is_sample_data"] is False
+    assert live_res["data_label"] == "LIVE"
+    assert live_res["domain_age"]["age_days"] == 120
+
+    # 2. A real domain not in sample cache never returns a sample entry
+    missing_cache = tmp_path / "missing_cache.json"
+    with (
+        patch("src.domain_investigator.DEFAULT_CACHE_PATH", missing_cache),
+        patch("src.domain_investigator.SAMPLE_CACHE_FALLBACK_PATH", di.Path("data/sample_domain_cache.json")),
+    ):
+        other_res = di.investigate_url(
+            {"url": "https://example.com/path", "domain": "example.com", "tld": "com", "confidence": "high"},
+            cache_path=missing_cache,
+            allow_network=False,
+        )
+    assert other_res["is_sample_data"] is False
+    assert other_res["data_label"] != "SAMPLE DATA"

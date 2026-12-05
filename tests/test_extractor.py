@@ -153,3 +153,10 @@ def test_userinfo_trick_url_extracts_real_host_and_not_email():
     assert res.urls[0]["domain"] == "evil.xyz"
     assert res.urls[0]["username"] == "sbi.co.in"
     assert res.urls[0]["tld"] == "xyz"
+
+
+def test_emails_are_still_extracted_as_emails_after_userinfo_fix():
+    text = "Contact support@sbi.co.in or user@gmail.com for help."
+    res = extract_entities(text)
+    assert res.emails == ["support@sbi.co.in", "user@gmail.com"]
+    assert res.urls == []

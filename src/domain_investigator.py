@@ -23,6 +23,7 @@ DEFAULT_TIMEOUT_SECONDS = 2.5
 MAX_REDIRECTS = 5
 MAX_RESPONSE_BYTES = 16 * 1024  # Cap inspected headers/bytes; body is never downloaded.
 DEFAULT_CACHE_PATH = Path("cache/domain_cache.json")
+SAMPLE_CACHE_FALLBACK_PATH = Path("data/sample_domain_cache.json")
 RDAP_BASE_URL = "https://rdap.org/domain/"
 
 SUSPICIOUS_TLDS = frozenset(
@@ -414,16 +415,25 @@ def investigate_url(
             "cached_at": None,
         }
 
-    # 2. Check local JSON cache (including clearly labeled SAMPLE DATA demo fixtures)
+    # 2. Check local JSON cache (exact URL key match only).
+    #    In live mode (allow_network=True), real lookups take precedence over SAMPLE DATA entries.
     cache_key = raw_url.lower()
     cache_data = _load_cache(cache_path) if use_cache else {}
-    if use_cache and cache_key in cache_data:
-        cached_entry = dict(cache_data[cache_key])
-        is_sample = bool(cached_entry.get("is_sample_data", False))
-        cached_entry["from_cache"] = True
-        cached_entry["is_sample_data"] = is_sample
-        cached_entry["data_label"] = "SAMPLE DATA" if is_sample else "CACHED"
-        return cached_entry
+    cached_entry = cache_data.get(cache_key) if use_cache else None
+    if cached_entry is not None and allow_network and bool(cached_entry.get("is_sample_data", False)):
+        cached_entry = None
+
+    if cached_entry is None and use_cache and not allow_network and cache_path == DEFAULT_CACHE_PATH and SAMPLE_CACHE_FALLBACK_PATH.exists():
+        sample_data = _load_cache(SAMPLE_CACHE_FALLBACK_PATH)
+        cached_entry = sample_data.get(cache_key)
+
+    if cached_entry is not None:
+        entry_copy = dict(cached_entry)
+        is_sample = bool(entry_copy.get("is_sample_data", False))
+        entry_copy["from_cache"] = True
+        entry_copy["is_sample_data"] = is_sample
+        entry_copy["data_label"] = "SAMPLE DATA" if is_sample else "CACHED"
+        return entry_copy
 
     # 3. If live network checks are turned off (default demo/offline mode), stop here cleanly
     if not allow_network:
