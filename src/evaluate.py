@@ -56,15 +56,37 @@ def sha256_file(path: Path) -> str | None:
 
 
 def get_git_commit_hash() -> str:
+    """Read the current git commit hash at evaluation runtime."""
     try:
         out = subprocess.check_output(
             ["git", "rev-parse", "HEAD"],
             stderr=subprocess.DEVNULL,
             text=True,
         ).strip()
-        return out or "not_a_git_repo"
-    except Exception:
-        return "not_a_git_repo"
+    except Exception as exc:
+        raise RuntimeError(f"Cannot read git commit hash at runtime: {exc}") from exc
+    if not out:
+        raise RuntimeError("Git commit hash is empty.")
+    return out
+
+
+def assert_git_clean() -> None:
+    """Refuse to run evaluation if git status shows any uncommitted or untracked changes."""
+    try:
+        status_out = subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+    except Exception as exc:
+        raise RuntimeError(f"Failed to check git status before evaluation: {exc}") from exc
+
+    dirty_lines = [line for line in status_out.splitlines() if line.strip()]
+    if dirty_lines:
+        preview = "; ".join(dirty_lines[:5])
+        raise RuntimeError(
+            f"Refusing to run frozen evaluation with uncommitted git changes ({len(dirty_lines)} item(s)): {preview}"
+        )
 
 
 def build_freeze_record() -> dict[str, Any]:
@@ -389,14 +411,30 @@ def write_markdown_report(output: dict[str, Any], report_path: Path = REPORT_PAT
         lines.append(f"  - `{f['input']}` ({f['category']}, in_registry={f['in_registry']}, seen={f['pattern_seen']}): expected={f['expected_flagged']}, pred={f['predicted_flagged']}")
     lines.append("")
 
-    lines.append("## Proposed Fixes (NOT applied — applying any fix would mark this set post-hoc / no longer clean)")
-    lines.append("*(To be filled after inspecting measured failures.)*")
-    lines.append("")
+    lines.append("## Evaluation Limitations (Measured Facts Only)")
+    fp_full = hl["full_pipeline"]
+    total_fp = fp_full["soft_fp"] + fp_full["hard_fp"]
+    _, fp_upper_ci = wilson_interval(total_fp, fp_full["n_safe"])
+    _, hard_fp_upper_ci = wilson_interval(fp_full["hard_fp"], fp_full["n_safe"])
+    lines.extend(
+        [
+            "- **Shared authorship:** `data/challenge_set.csv` was authored by the same system that wrote the detection rules and TF-IDF training examples; only rows in `data/challenge_set_human.csv` are independent.",
+            "- **Prior tuning exposure:** The 5 earlier unseen test inputs (not in `challenge_set.csv`) were used to tune URL/UPI separation, the `job_advance_fee` rule, and the doorstep `delivery OTP` exemption before this freeze.",
+            f"- **Finite sample bound on safe rows (`n_safe = {fp_full['n_safe']}`):** Observed total false positives = `{total_fp}/{fp_full['n_safe']}` (hard FPs = `{fp_full['hard_fp']}/{fp_full['n_safe']}`). Even a zero-FP result only bounds the true FP rate from above via the 95% Wilson upper bound: total FP rate upper bound = `{fp_upper_ci:.4f}` (`{fp_upper_ci * 100:.2f}%`), hard FP rate upper bound = `{hard_fp_upper_ci:.4f}` (`{hard_fp_upper_ci * 100:.2f}%`).",
+            "- **Offline lower bound:** Live RDAP, TLS, and redirect checks were disabled (`investigate_network=False, live_domain_checks=False`), so scam scores reflect text, entity, and brand signals only.",
+            "",
+            "## Proposed Fixes (NOT applied — applying any fix would mark this set post-hoc / no longer clean)",
+            "*(To be filled after inspecting measured failures.)*",
+            "",
+        ]
+    )
 
     report_path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def run_frozen_evaluation() -> dict[str, Any]:
+    assert_git_clean()
+
     chal_df = pd.read_csv(CHALLENGE_SET_PATH)
     dom_df = pd.read_csv(DOMAIN_CHALLENGE_PATH, comment="#")
     human_df = pd.read_csv(CHALLENGE_HUMAN_PATH)

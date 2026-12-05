@@ -1,0 +1,142 @@
+{
+  "https://bescom-bill-pay.xyz/disconnect": {
+    "url": "https://bescom-bill-pay.xyz/disconnect",
+    "domain": "bescom-bill-pay.xyz",
+    "tld": "xyz",
+    "is_suspicious_tld": true,
+    "network_status": "checked",
+    "domain_age": {
+      "status": "ok",
+      "age_days": 2,
+      "registered_at": "2026-12-03T04:15:00+00:00",
+      "reason": null
+    },
+    "ssl": {
+      "status": "valid",
+      "issuer": "Let's Encrypt",
+      "days_until_expiry": 88,
+      "reason": null
+    },
+    "redirects": {
+      "status": "ok",
+      "chain": [
+        {
+          "url": "https://bescom-bill-pay.xyz/disconnect",
+          "status_code": 200
+        }
+      ],
+      "final_url": "https://bescom-bill-pay.xyz/disconnect",
+      "redirect_count": 0,
+      "reason": null
+    },
+    "is_sample_data": true,
+    "data_label": "SAMPLE DATA",
+    "cached_at": "2026-12-05T05:30:00+00:00"
+  },
+  "https://sbi-kyc-update.xyz/verify": {
+    "url": "https://sbi-kyc-update.xyz/verify",
+    "domain": "sbi-kyc-update.xyz",
+    "tld": "xyz",
+    "is_suspicious_tld": true,
+    "network_status": "checked",
+    "domain_age": {
+      "status": "ok",
+      "age_days": 4,
+      "registered_at": "2026-12-01T08:00:00+00:00",
+      "reason": null
+    },
+    "ssl": {
+      "status": "valid",
+      "issuer": "ZeroSSL",
+      "days_until_expiry": 86,
+      "reason": null
+    },
+    "redirects": {
+      "status": "ok",
+      "chain": [
+        {
+          "url": "https://sbi-kyc-update.xyz/verify",
+          "status_code": 302
+        },
+        {
+          "url": "https://yono-verify-portal.top/login",
+          "status_code": 200
+        }
+      ],
+      "final_url": "https://yono-verify-portal.top/login",
+      "redirect_count": 1,
+      "reason": null
+    },
+    "is_sample_data": true,
+    "data_label": "SAMPLE DATA",
+    "cached_at": "2026-12-05T05:30:00+00:00"
+  },
+  "https://indiapost-customs-fee.click/pay": {
+    "url": "https://indiapost-customs-fee.click/pay",
+    "domain": "indiapost-customs-fee.click",
+    "tld": "click",
+    "is_suspicious_tld": true,
+    "network_status": "checked",
+    "domain_age": {
+      "status": "ok",
+      "age_days": 6,
+      "registered_at": "2026-11-29T10:20:00+00:00",
+      "reason": null
+    },
+    "ssl": {
+      "status": "unknown",
+      "issuer": null,
+      "days_until_expiry": null,
+      "reason": "TLS handshake timed out."
+    },
+    "redirects": {
+      "status": "ok",
+      "chain": [
+        {
+          "url": "https://indiapost-customs-fee.click/pay",
+          "status_code": 200
+        }
+      ],
+      "final_url": "https://indiapost-customs-fee.click/pay",
+      "redirect_count": 0,
+      "reason": null
+    },
+    "is_sample_data": true,
+    "data_label": "SAMPLE DATA",
+    "cached_at": "2026-12-05T05:30:00+00:00"
+  },
+  "https://fastag-kyc-nhai.online/recharge": {
+    "url": "https://fastag-kyc-nhai.online/recharge",
+    "domain": "fastag-kyc-nhai.online",
+    "tld": "online",
+    "is_suspicious_tld": true,
+    "network_status": "checked",
+    "domain_age": {
+      "status": "ok",
+      "age_days": 9,
+      "registered_at": "2026-11-26T12:00:00+00:00",
+      "reason": null
+    },
+    "ssl": {
+      "status": "valid",
+      "issuer": "Let's Encrypt",
+      "days_until_expiry": 81,
+      "reason": null
+    },
+    "redirects": {
+      "status": "ok",
+      "chain": [
+        {
+          "url": "https://fastag-kyc-nhai.online/recharge",
+          "status_code": 200
+        }
+      ],
+      "final_url": "https://fastag-kyc-nhai.online/recharge",
+      "redirect_count": 0,
+      "reason": null
+    },
+    "is_sample_data": true,
+    "data_label": "SAMPLE DATA",
+    "cached_at": "2026-12-05T05:30:00+00:00"
+  }
+}
