@@ -9,8 +9,8 @@ from urllib.parse import urlparse
 
 import tldextract
 
-# Offline-only TLD extractor so registered-domain comparisons never hit network.
-_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
+# Offline-only TLD extractor with disk cache disabled (safe for read-only hosted FS).
+_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=False)
 
 
 @dataclass(frozen=True)

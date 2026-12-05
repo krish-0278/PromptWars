@@ -256,3 +256,24 @@ def test_live_mode_takes_precedence_over_sample_cache_and_unknown_domain_never_u
         )
     assert other_res["is_sample_data"] is False
     assert other_res["data_label"] != "SAMPLE DATA"
+
+
+def test_default_cache_outside_repo_and_assets_resolve_from_any_cwd(tmp_path, monkeypatch):
+    from src.message_analyzer import DEFAULT_MODEL_PATH
+    from src.media_extractor import DEMO_QR_DIR
+    from src.risk_engine import score_risk
+
+    repo_root = di._REPO_ROOT.resolve()
+    assert not di.DEFAULT_CACHE_PATH.resolve().is_relative_to(repo_root)
+    assert di.SAMPLE_CACHE_FALLBACK_PATH.exists()
+    assert DEFAULT_MODEL_PATH.exists()
+    assert DEMO_QR_DIR.exists()
+
+    # Running from an arbitrary working directory still resolves sample cache & ML model
+    monkeypatch.chdir(tmp_path)
+    res = score_risk(
+        "URGENT: Update SBI KYC at https://sbi-kyc-update.xyz/verify",
+        live_domain_checks=False,
+    )
+    assert res["uses_sample_data"] is True
+    assert res["label"] == "Likely Scam"

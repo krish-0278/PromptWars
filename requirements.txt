@@ -1,18 +1,13 @@
-# Core UI & ML
-streamlit>=1.35.0
-scikit-learn>=1.4.0
-pandas>=2.2.0
-joblib>=1.4.0
-
-# Entity & Domain Investigation
-requests>=2.31.0
-tldextract>=5.1.0
-
-# QR & Optional OCR (Phase B)
-opencv-python-headless>=4.9.0
-pillow>=10.3.0
-pytesseract>=0.3.10
-qrcode>=7.4.2
-
-# Testing
-pytest>=8.2.0
+# Runtime-only pinned dependencies for Streamlit Community Cloud
+# (Dev, evaluation, QR-generation, and test dependencies live in requirements-dev.txt)
+streamlit==1.68.0
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.5
+scipy==1.18.1
+requests==2.34.2
+certifi==2026.11.20
+tldextract==5.4.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pytesseract==0.3.13

@@ -16,7 +16,6 @@ from typing import Any
 import cv2
 import numpy as np
 import pytesseract
-import qrcode
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 ALLOWED_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg"})
@@ -29,7 +28,8 @@ OCR_UNAVAILABLE_MESSAGE = (
     "Screenshot text reading isn't available on this machine. Use QR or paste text."
 )
 
-DEMO_QR_DIR = Path("demo_qr")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+DEMO_QR_DIR = _REPO_ROOT / "demo_qr"
 DEMO_QR_SPECS: dict[str, tuple[str, str]] = {
     "1_fake_upi_payment.png": (
         "upi://pay?pa=bescom.billdesk@okicici&pn=BESCOM%20Urgent%20Disconnection"
@@ -185,6 +185,8 @@ def extract_text_ocr_from_bytes(file_bytes: bytes, filename: str = "") -> dict[s
 
 def generate_demo_qr_codes(output_dir: Path = DEMO_QR_DIR) -> list[Path]:
     """Generate 3 large, high-contrast fictional demo QR PNGs for hackathon testing."""
+    import qrcode
+
     output_dir.mkdir(parents=True, exist_ok=True)
     created: list[Path] = []
     for filename, (payload, _) in DEMO_QR_SPECS.items():

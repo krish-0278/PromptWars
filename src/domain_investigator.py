@@ -11,6 +11,7 @@ import ipaddress
 import json
 import socket
 import ssl
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,11 +20,14 @@ from urllib.parse import urljoin, urlparse
 import certifi
 import requests
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+_TMP_DIR = Path("/tmp") if Path("/tmp").is_dir() else Path(tempfile.gettempdir())
+
 DEFAULT_TIMEOUT_SECONDS = 2.5
 MAX_REDIRECTS = 5
 MAX_RESPONSE_BYTES = 16 * 1024  # Cap inspected headers/bytes; body is never downloaded.
-DEFAULT_CACHE_PATH = Path("cache/domain_cache.json")
-SAMPLE_CACHE_FALLBACK_PATH = Path("data/sample_domain_cache.json")
+DEFAULT_CACHE_PATH = _TMP_DIR / "scamshield_domain_cache.json"
+SAMPLE_CACHE_FALLBACK_PATH = _REPO_ROOT / "data" / "sample_domain_cache.json"
 RDAP_BASE_URL = "https://rdap.org/domain/"
 
 SUSPICIOUS_TLDS = frozenset(
@@ -378,8 +382,12 @@ def _load_cache(cache_path: Path) -> dict[str, Any]:
 
 
 def _save_cache(cache_path: Path, cache_data: dict[str, Any]) -> None:
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps(cache_data, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache_data, indent=2, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        # Never crash on read-only or ephemeral hosted filesystems.
+        pass
 
 
 def investigate_url(

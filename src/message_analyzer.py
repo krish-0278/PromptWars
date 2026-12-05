@@ -14,7 +14,8 @@ from typing import Any
 
 import joblib
 
-DEFAULT_MODEL_PATH = Path("models/message_classifier.joblib")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MODEL_PATH = _REPO_ROOT / "models" / "message_classifier.joblib"
 
 # Protective phrasing used by genuine banks/services ("do not share OTP with anyone").
 _OTP_PROTECTIVE_RE = re.compile(

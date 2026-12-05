@@ -20,7 +20,7 @@ from src.domain_investigator import DEFAULT_CACHE_PATH, investigate_url
 from src.extractor import extract_entities
 from src.message_analyzer import DEFAULT_MODEL_PATH, analyze_message
 
-_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
+_TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=False)
 
 # Single constants block for verdict thresholds and signal weights.
 SCORE_THRESHOLDS = {
