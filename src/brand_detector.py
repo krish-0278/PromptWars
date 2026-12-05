@@ -62,7 +62,10 @@ INDIAN_BRANDS: tuple[BrandProfile, ...] = (
         category="bank",
         keywords=("icici", "icicibank"),
         official_domains=(
-            "icicibank.com",  # Verified via live TLS cert O="ICICI Bank Limited"
+            "icicibank.com",    # Verified via live TLS cert O="ICICI Bank Limited"
+            "icicilombard.com", # Verified via live TLS cert O="ICICI Lombard General Insurance Company Limited"
+            "iciciprulife.com", # Verified via live TLS cert O="ICICI Prudential Life Insurance Company Limited"
+            "icicidirect.com",  # Verified via live TLS cert O="ICICI Securities Limited"
         ),
         text_aliases=("icici", "icici bank"),
         official_upi_handles=("icici", "okicici", "waicici"),
@@ -174,7 +177,8 @@ INDIAN_BRANDS: tuple[BrandProfile, ...] = (
         category="payment",
         keywords=("paytm", "paytmbank"),
         official_domains=(
-            "paytm.com",  # Verified via live TLS cert O="One 97 Communications Ltd"
+            "paytm.com",      # Verified via live TLS cert O="One 97 Communications Ltd"
+            "paytmmoney.com", # Verified via live TLS cert O="PAYTM MONEY LIMITED"
         ),
         text_aliases=("paytm",),
     ),
@@ -266,9 +270,25 @@ def _normalize_variants(label: str) -> tuple[list[str], bool, bool]:
     return unique, has_non_ascii, has_digit_swap
 
 
+def _decode_punycode_host(hostname: str) -> tuple[str, bool]:
+    """Decode xn-- punycode labels to Unicode for homoglyph inspection."""
+    if not hostname:
+        return "", False
+    has_xn = any(lbl.startswith("xn--") for lbl in hostname.split("."))
+    if not has_xn:
+        return hostname, False
+    try:
+        decoded = hostname.encode("ascii").decode("idna").lower()
+        return decoded, True
+    except UnicodeError:
+        return hostname, True
+
+
 def _is_official_domain(hostname: str, brand: BrandProfile) -> bool:
     """Compare against registered domain via tldextract (never substring matching)."""
     if not hostname or not hostname.isascii():
+        return False
+    if any(lbl.startswith("xn--") for lbl in hostname.lower().split(".")):
         return False
     host = hostname.lower().rstrip(".")
     host_reg = _TLD_EXTRACT(host).top_domain_under_public_suffix.lower()
@@ -287,31 +307,58 @@ def inspect_url_brand_impersonation(url_info: dict[str, Any]) -> dict[str, Any]:
     """Check one extracted URL for Indian brand impersonation, typosquats, or homoglyphs."""
     raw_url = str(url_info.get("url", ""))
     parsed = urlparse(raw_url)
-    hostname = (parsed.hostname or "").lower()
-    tld = _TLD_EXTRACT(hostname).suffix.lower() or str(url_info.get("tld", "")).lower()
+    raw_hostname = (parsed.hostname or "").lower().rstrip(".")
+    username = (parsed.username or "").lower()
+    decoded_hostname, _ = _decode_punycode_host(raw_hostname)
+    hostname = decoded_hostname
+    tld = _TLD_EXTRACT(raw_hostname).suffix.lower() or str(url_info.get("tld", "")).lower()
 
     if not hostname:
         return {"url": raw_url, "is_official": False, "matches": []}
 
-    # 1. Legitimate domain check (pure ASCII + registered domain matches an official domain)
-    for brand in INDIAN_BRANDS:
-        if _is_official_domain(hostname, brand):
-            return {
-                "url": raw_url,
-                "is_official": True,
-                "official_brand": brand.display_name,
-                "matches": [],
-            }
+    # 1. Legitimate domain check (pure ASCII, non-punycode, non-userinfo, registered domain matches official)
+    if not username:
+        for brand in INDIAN_BRANDS:
+            if _is_official_domain(raw_hostname, brand):
+                return {
+                    "url": raw_url,
+                    "is_official": True,
+                    "official_brand": brand.display_name,
+                    "matches": [],
+                }
 
-    # Strip the public suffix from hostname for label inspection (keep subdomain + SLD)
+    # Strip the public suffix from decoded hostname for label inspection (keep subdomain + SLD)
     host_without_tld = hostname[: -(len(tld) + 1)] if tld and hostname.endswith("." + tld) else hostname
     raw_tokens = [tok for tok in re.split(r"[-._]+", host_without_tld) if tok]
     joined_host = re.sub(r"[-._]+", "", host_without_tld)
+    userinfo_tokens = [tok for tok in re.split(r"[-._:@]+", username) if tok] if username else []
 
     matches: list[dict[str, Any]] = []
     seen_brands: set[str] = set()
 
     for brand in INDIAN_BRANDS:
+        # 1b. Check misleading userinfo@ trick (e.g. https://sbi.co.in@evil.xyz/login)
+        if username:
+            for keyword in brand.keywords:
+                if keyword in userinfo_tokens or (len(keyword) >= 5 and keyword in username):
+                    seen_brands.add(brand.brand_id)
+                    matches.append(
+                        {
+                            "brand_id": brand.brand_id,
+                            "brand_name": brand.display_name,
+                            "category": brand.category,
+                            "match_type": "userinfo_trick",
+                            "strength": "high",
+                            "reason": (
+                                f"Uses misleading '@{raw_hostname}' userinfo ('{username}@') "
+                                f"to disguise real destination and imitate '{brand.display_name}'."
+                            ),
+                        }
+                    )
+                    break
+        if brand.brand_id in seen_brands:
+            continue
+
         for keyword in brand.keywords:
             matched_reason: str | None = None
             match_type: str | None = None

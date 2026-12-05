@@ -97,3 +97,33 @@ def test_unrelated_domain_not_falsely_flagged():
     ents = extract_entities("https://example.com/news/today")
     res = inspect_url_brand_impersonation(ents.urls[0])
     assert res["matches"] == []
+
+
+def test_userinfo_trick_punycode_and_verified_sister_domains():
+    # 1. Userinfo trick must be flagged and NEVER treated as official
+    userinfo_ents = extract_entities("https://sbi.co.in@evil.xyz/login")
+    res_ui = inspect_url_brand_impersonation(userinfo_ents.urls[0])
+    assert res_ui["is_official"] is False
+    assert any(m["brand_id"] == "sbi" and m["match_type"] == "userinfo_trick" for m in res_ui["matches"])
+
+    # 2. Punycode xn-- Cyrillic homoglyphs must decode and flag
+    for puny, expected_brand in [
+        ("https://xn--sb-ioc.co.in", "sbi"),
+        ("https://xn--pytm-kyc-16g.com", "paytm"),
+    ]:
+        ents = extract_entities(puny)
+        res_p = inspect_url_brand_impersonation(ents.urls[0])
+        assert res_p["is_official"] is False
+        assert any(m["brand_id"] == expected_brand for m in res_p["matches"]), f"Failed on {puny}"
+
+    # 3. Four verified sister domains must NOT be flagged
+    for sister in [
+        "https://icicilombard.com",
+        "https://iciciprulife.com",
+        "https://icicidirect.com",
+        "https://paytmmoney.com",
+    ]:
+        ents = extract_entities(sister)
+        res_s = inspect_url_brand_impersonation(ents.urls[0])
+        assert res_s["is_official"] is True
+        assert res_s["matches"] == []

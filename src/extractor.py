@@ -120,10 +120,16 @@ _AT_IDENTIFIER_RE = re.compile(
 # Matches explicit upi://pay?...pa=name@handle... links (e.g. from QR codes).
 _UPI_URI_RE = re.compile(r"upi://pay\?[^\s<>\"']+", re.IGNORECASE)
 
-# Matches URLs with scheme or bare domain + optional path.
+# Matches URLs with scheme (including optional userinfo@ trick) or bare domain + optional path.
 # Allows Cyrillic letters (\u0400-\u04FF) in domain labels so homoglyph domains are captured without crashing.
+_URL_WITH_SCHEME_RE = re.compile(
+    r"https?://(?:[A-Za-z0-9._+-]+(?::[^\s/@<>\"']+)?@)?(?:www\.)?"
+    r"[A-Za-z0-9\u0400-\u04FF-]+(?:\.[A-Za-z0-9\u0400-\u04FF-]+)+(?::\d{2,5})?(?:/[^\s<>\"']*)?",
+    re.IGNORECASE,
+)
 _URL_CANDIDATE_RE = re.compile(
-    r"(?:https?://)?(?:www\.)?[A-Za-z0-9\u0400-\u04FF-]+(?:\.[A-Za-z0-9\u0400-\u04FF-]+)+(?::\d{2,5})?(?:/[^\s<>\"']*)?",
+    r"(?:https?://(?:[A-Za-z0-9._+-]+(?::[^\s/@<>\"']+)?@)?)?(?:www\.)?"
+    r"[A-Za-z0-9\u0400-\u04FF-]+(?:\.[A-Za-z0-9\u0400-\u04FF-]+)+(?::\d{2,5})?(?:/[^\s<>\"']*)?",
     re.IGNORECASE,
 )
 
@@ -228,9 +234,13 @@ def _extract_upi_and_emails(
                     }
                 )
 
-    # 2. Extract inline name@handle or name@domain.tld identifiers
+    # 2. Extract inline name@handle or name@domain.tld identifiers, skipping explicit http(s):// URLs
+    explicit_url_spans = [m.span() for m in _URL_WITH_SCHEME_RE.finditer(text)]
     for match in _AT_IDENTIFIER_RE.finditer(text):
-        at_spans.append(match.span())
+        m_start, m_end = match.span()
+        if any(us <= m_start and m_end <= ue for us, ue in explicit_url_spans):
+            continue
+        at_spans.append((m_start, m_end))
         local_part = match.group(1).strip()
         domain_part = match.group(2).strip().rstrip(".")
         full_value = f"{local_part}@{domain_part}".lower()
@@ -298,7 +308,12 @@ def extract_urls(
         has_scheme = raw_candidate.lower().startswith(("http://", "https://"))
         normalized = raw_candidate if has_scheme else f"http://{raw_candidate}"
 
-        ext = _TLD_EXTRACT(normalized)
+        parsed = urlparse(normalized)
+        host = (parsed.hostname or "").rstrip(".")
+        if not host:
+            continue
+
+        ext = _TLD_EXTRACT(host)
         # Require a valid public TLD suffix and a non-empty domain label.
         if not ext.suffix or not ext.domain:
             continue
@@ -321,6 +336,7 @@ def extract_urls(
                 "domain": registered_domain,
                 "subdomain": ext.subdomain.lower(),
                 "tld": ext.suffix.lower(),
+                "username": parsed.username or "",
                 "has_https": normalized.lower().startswith("https://"),
                 "is_shortened": is_shortened,
                 "was_obfuscated": was_obfuscated,

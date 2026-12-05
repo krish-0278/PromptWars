@@ -143,3 +143,13 @@ def test_upi_with_dot_prefix_does_not_leak_into_urls():
     res = extract_entities(text)
     assert [u["upi_id"] for u in res.upi_ids] == ["hr.jobs@ybl"]
     assert res.urls == []
+
+
+def test_userinfo_trick_url_extracts_real_host_and_not_email():
+    text = "Dear SBI customer, login at https://sbi.co.in@evil.xyz/login"
+    res = extract_entities(text)
+    assert res.emails == []
+    assert len(res.urls) == 1
+    assert res.urls[0]["domain"] == "evil.xyz"
+    assert res.urls[0]["username"] == "sbi.co.in"
+    assert res.urls[0]["tld"] == "xyz"

@@ -338,14 +338,24 @@ def _format_metrics_block(title: str, m: dict[str, Any]) -> list[str]:
     ]
 
 
-def write_markdown_report(output: dict[str, Any], report_path: Path = REPORT_PATH) -> None:
+def write_markdown_report(
+    output: dict[str, Any],
+    report_path: Path = REPORT_PATH,
+    is_posthoc: bool = False,
+    posthoc_note: str = "",
+) -> None:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     fr = output["freeze_record"]
+    status_line = (
+        f"Post-hoc run — {posthoc_note}"
+        if is_posthoc
+        else "Clean frozen run (no post-hoc tuning applied)"
+    )
     lines: list[str] = [
-        "# ScamShield Step 10 Frozen Evaluation Report",
+        "# ScamShield Step 10 Post-Hoc Evaluation Report" if is_posthoc else "# ScamShield Step 10 Frozen Evaluation Report",
         "",
         f"- **Mode:** {output['mode']}",
-        f"- **Status:** Clean frozen run (no post-hoc tuning applied)",
+        f"- **Status:** {status_line}",
         f"- **Frozen at (UTC):** `{fr['frozen_at_utc']}`",
         f"- **Git commit:** `{fr['git_commit']}`",
         "",
@@ -432,7 +442,11 @@ def write_markdown_report(output: dict[str, Any], report_path: Path = REPORT_PAT
     report_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def run_frozen_evaluation() -> dict[str, Any]:
+def run_frozen_evaluation(
+    report_path: Path = REPORT_PATH,
+    is_posthoc: bool = False,
+    posthoc_note: str = "",
+) -> dict[str, Any]:
     assert_git_clean()
 
     chal_df = pd.read_csv(CHALLENGE_SET_PATH)
@@ -461,10 +475,17 @@ def run_frozen_evaluation() -> dict[str, Any]:
         "human_written_subset": _evaluate_dataframe(human_df),
         "domain_challenge": evaluate_domain_challenge(dom_df),
     }
-    write_markdown_report(output)
+    write_markdown_report(output, report_path=report_path, is_posthoc=is_posthoc, posthoc_note=posthoc_note)
     return output
 
 
 if __name__ == "__main__":
-    result = run_frozen_evaluation()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report", type=Path, default=REPORT_PATH)
+    parser.add_argument("--posthoc", action="store_true")
+    parser.add_argument("--posthoc-note", default="")
+    args = parser.parse_args()
+    result = run_frozen_evaluation(report_path=args.report, is_posthoc=args.posthoc, posthoc_note=args.posthoc_note)
     print(json.dumps(result, indent=2, ensure_ascii=False))

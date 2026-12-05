@@ -276,3 +276,12 @@ def test_legitimate_merchant_upi_qrs_stay_safe_despite_third_party_psp_handles(t
         res = score_risk(qr, live_domain_checks=False, cache_path=tmp_path / "cache.json")
         assert res["label"] == "Safe"
         assert res["score"] < SCORE_THRESHOLDS["suspicious_min"]
+
+
+def test_userinfo_trick_url_is_not_capped_as_official(tmp_path):
+    msg = "Dear SBI customer, login at https://sbi.co.in@evil.xyz/login"
+    res = score_risk(msg, live_domain_checks=False, cache_path=tmp_path / "cache.json")
+    assert res["official_cap_applied"] is False
+    assert res["label"] in {"Suspicious", "Likely Scam"}
+    assert res["score"] >= SCORE_THRESHOLDS["suspicious_min"]
+    assert any(e["reason_code"] == "brand_impersonation" for e in res["evidence"])
