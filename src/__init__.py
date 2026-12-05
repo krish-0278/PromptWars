@@ -1,0 +1,1 @@
+"""ScamShield core package."""

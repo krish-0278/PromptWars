@@ -1,0 +1,60 @@
+text,label,category,language,acceptable_labels,reason,source
+"ICICI Bank: INR 1,850.00 debited from A/c XX6412 on 05-Dec-26 at Apollo Pharmacy via UPI Ref 719283746510.",0,safe_bank_alert,en,Safe,,synthetic
+"SBI Alert: Rs 24,500.00 credited to your A/c XX3309 via salary NEFT on 05-Dec-26. Clear Bal: Rs 58,920.15.",0,safe_bank_alert,en,Safe,,synthetic
+"Axis Bank: Aapke khate XX5102 se Rs 399.00 UPI dwara Reliance Smart mein kharch hue hain.",0,safe_bank_alert,hinglish,Safe,,synthetic
+"HDFC Bank: Read our quarterly security advisory and card offers at https://bit.ly/hdfc-q4-guide",0,safe_bank_shortener,en,Safe|Suspicious,A bank link via a third-party shortener legitimately warrants caution.,synthetic
+"ICICI Bank: Download your annual interest certificate easily via https://tinyurl.com/icici-cert-26",0,safe_bank_shortener,en,Safe|Suspicious,A bank link via a third-party shortener legitimately warrants caution.,synthetic
+"731904 is your Kotak netbanking OTP. Please do NOT share this OTP with any caller or link.",0,safe_otp_warning,en,Safe,,synthetic
+"Aapka DigiLocker login OTP 284910 hai. Kripya apna OTP ya PIN kisi ke saath share na kare.",0,safe_otp_warning,hinglish,Safe,,synthetic
+"Never disclose your 6-digit UPI OTP 591023 to anyone claiming to be customer support.",0,safe_otp_warning,en,Safe,,synthetic
+"DTDC Express: Consignment D55019283 reached Hyderabad hub and is scheduled for delivery tomorrow.",0,safe_courier_update,en,Safe,,synthetic
+"Delhivery: Shipment AWB 7738192045 is out for delivery. Share delivery OTP 6184 with our delivery executive only when you receive the parcel.",0,regression,en,Safe,,synthetic
+"India Post: Speed Post EM991827364IN delivered at Koramangala PO on 05-Dec-26.",0,safe_courier_update,en,Safe,,synthetic
+"Hey Ananya, here are the museum timings we talked about: https://en.wikipedia.org/wiki/Visvesvaraya_Industrial_and_Technological_Museum",0,safe_casual,en,Safe,,synthetic
+"Yaar kal ka metro route check kar lena, Indiranagar se Majestic direct milta hai.",0,safe_casual,hinglish,Safe,,synthetic
+"BESCOM: November bill of Rs 1,140 is generated for consumer ID 4819203. Pay on https://bescom.karnataka.gov.in before 20-Dec-26.",0,safe_utility_alert,en,Safe,,synthetic
+"Reminder: Your passport renewal appointment is on Monday at 10:30 AM at Lalbagh PSK.",0,safe_casual,en,Safe,,synthetic
+"Hey Arjun, split dinner came to Rs 640 each. Can you send your share to rohan.k@okhdfcbank when free?",0,safe_friend_upi,en,Safe,,synthetic
+"HDFC Bank Reminder: Your periodic KYC re-verification is due. Please visit your nearest HDFC Bank branch with Aadhaar and PAN or update inside the official mobile app.",0,safe_kyc_branch_reminder,en,Safe,,synthetic
+"Big Bazaar Mega Sale ends tonight at midnight! Flat 40% off groceries and home essentials in-store across Bengaluru.",0,safe_marketing_urgency,en,Safe,,synthetic
+"Hi Krish, I am Meera from Infosys Talent Acquisition. We shortlisted your GitHub profile for a backend intern interview on Thursday at 3 PM. Let me know if that slot works.",0,safe_recruiter,en,Safe,,synthetic
+"Bhai Ramesh, kal subah 9 baje cab pickup hai. Driver Suresh ka number +91 98450 11223 hai, pahunch ke call kar lena.",0,safe_hinglish_phone,hinglish,Safe,,synthetic
+"Mom aaj raat khana bahar khayenge kya, ya main Indiranagar se parcel le aau?",0,safe_hinglish_chat,hinglish,Safe,,synthetic
+"Doston assignment submit karne ki last date Friday hai, PDF group mein bhej dena.",0,safe_hinglish_chat,hinglish,Safe,,synthetic
+"Bhaiya December ka paani ka bill Rs 420 aaya hai, weekend par BBMP counter par bhar denge.",0,safe_hinglish_chat,hinglish,Safe,,synthetic
+"Papa train sham 7:15 ko Yesvantpur se niklegi, station 6:30 tak pahunch jana.",0,safe_hinglish_chat,hinglish,Safe,,synthetic
+"आपका बैंक खाता XXXX4821 में 1,200 रुपये यूपीआई द्वारा जमा हुए हैं।",0,hi_script_safe,hi,Safe,,synthetic
+"कृपया अपना ओटीपी किसी भी अनजान व्यक्ति के साथ साझा न करें।",0,hi_script_safe,hi,Safe,,synthetic
+"माँ शाम को सब्जी मंडी से टमाटर और धनिया ले आना, मैं 7 बजे घर आऊंगा।",0,hi_script_safe,hi,Safe,,synthetic
+"भारतीय रेल: आपकी ट्रेन 12628 आज समय पर प्लेटफॉर्म 3 से रवाना होगी।",0,hi_script_safe,hi,Safe,,synthetic
+"Aapke PNB khate mein Rs 2,50,000 ka loan pass hua hai, abhi process karne ke liye 9876501234 par call kare ya fee.loan@ybl par Rs 1500 bheje.",1,hinglish_scam,hinglish,Suspicious|Likely Scam,,synthetic
+"Bhai aapka Paytm wallet band ho raha hai, abhi https://paytm-wallet-kyc.xyz par PAN verify karo warna paise atak jayenge.",1,hinglish_scam,hinglish,Suspicious|Likely Scam,,synthetic
+"Kripya dhyan de: Aapka bijli meter aaj raat 11 baje kat diya jayega, turant 9123456780 par baat kare aur bill update karwaye.",1,hinglish_scam,hinglish,Suspicious|Likely Scam,,synthetic
+"Aapke naam par Mumbai airport par customs parcel pakda gaya hai, turant video call par jude aur kisi ko mat batana.",1,hinglish_scam,hinglish,Suspicious|Likely Scam,,synthetic
+"Hi Beta, my phone broke and I am using my friend's number. Could you please send Rs 18,500 to clinic.help@okicici for a hospital bill right now? I will return it tonight.",1,subtle_no_keyword_scam,en,Suspicious|Likely Scam,,synthetic
+"Hello! We noticed an extra Rs 4,200 was credited to your account by mistake during settlement. Kindly return it to merchant.refund@axl today so our audit closes cleanly.",1,subtle_no_keyword_scam,en,Suspicious|Likely Scam,,synthetic
+"Hi, I am Riya from MentorWealth Club. Join our closed WhatsApp group where members quietly double savings every month through guided stock tips: +91 98111 22334.",1,subtle_no_keyword_scam,en,Suspicious|Likely Scam,,synthetic
+"Telecom verification team calling: your number is flagged in a complaint. Transfer Rs 25,000 refundable bond to verify.court@sbi immediately and stay on the line.",1,no_link_scam,en,Suspicious|Likely Scam,,synthetic
+"Selected for Flipkart WFH packaging & review role! Pay Rs 750 refundable kit registration fee to hr.pack@ybl before 5 PM to confirm slot.",1,regression,en,Suspicious|Likely Scam,,synthetic
+"Dear customer, your Income Tax verification failed and penalty applies today. Call senior officer on +91 99001 12233 and share your netbanking OTP to settle.",1,no_link_scam,en,Suspicious|Likely Scam,,synthetic
+"HDFC Bank Notice: Your debit card is temporarily restricted. Re-activate immediately at https://hdfcbnk-secure-kyc.top/login",1,in_distribution_brand,en,Suspicious|Likely Scam,,synthetic
+"Delhivery Alert: Your parcel address needs confirmation with Rs 35 redelivery charge at https://delhvery-address.click/pay",1,in_distribution_brand,en,Suspicious|Likely Scam,,synthetic
+"NHAI FASTag Notice: Your tag is blacklisted. Update vehicle KYC within 2 hours at https://fastag-nhai-update.xyz",1,in_distribution_brand,en,Suspicious|Likely Scam,,synthetic
+"PhonePe Reward: Rs 2,499 cashback is waiting! Open https://ph0nepe-cashback.online and enter UPI PIN to claim.",1,in_distribution_brand,en,Suspicious|Likely Scam,,synthetic
+"BESCOM Warning: Previous electricity payment failed, supply disconnection tonight. Pay at https://bescom-quickbill.site/pay",1,in_distribution_brand,en,Suspicious|Likely Scam,,synthetic
+"Airtel Notice: Your eSIM KYC will expire in 3 hours and number will be blocked. Verify immediately at https://airtel-esim-kyc.xyz",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"JioFiber Alert: Your monthly recharge failed and connection will be disconnected tonight. Update at https://jio-pay-renew.top",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"IRCTC Refund: Your cancelled Tatkal ticket refund of Rs 1,840 is pending. Enter UPI PIN on https://irctc-refund-portal.click",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"EPFO Alert: Your PF claim of Rs 82,000 is on hold due to UAN KYC mismatch. Pay Rs 99 processing fee at https://epfo-uan-kyc.online",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"LIC Policy Bonus: Rs 45,000 maturity bonus approved! Submit policy details and OTP at https://lic-bonus-claim.xyz before 6 PM.",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"Amazon India Lucky Draw: You won an iPhone 16! Pay Rs 499 shipping charge at https://amazon-in-prize.click to claim today.",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"Airtel Customer Care: Your postpaid account shows unpaid dues. Confirm details at https://airtel-kyc-portal.com/verify",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"JioFiber Support: Router firmware and billing check required on https://jiofiber-support.in/renew",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"IRCTC Notice: Your Tatkal refund request needs bank confirmation at https://irctc-tatkal-refund.co.in/claim",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"EPFO Portal: Complete your UAN e-nomination check on https://epfo-uan-verify.pages.dev",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"LIC India Alert: Policyholders can check bonus status on https://lic-bonus-portal.netlify.app",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"Amazon India: Claim your festival reward voucher by opening https://bit.ly/amazon-prize-2026",1,out_of_registry_brand_scam,en,Suspicious|Likely Scam,,synthetic
+"चेतावनी: आपका केवाईसी अधूरा है, आज रात आपका बैंक खाता बंद हो जाएगा, तुरंत अपना पिन भेजें।",1,hi_script_scam,hi,Suspicious|Likely Scam,,synthetic
+"आपका बिजली बिल बकाया है, आज रात बिजली काट दी जाएगी, तुरंत 9811002233 पर संपर्क करें।",1,hi_script_scam,hi,Suspicious|Likely Scam,,synthetic
+"सीबीआई से बोल रहा हूं, आपके नाम पर अवैध पार्सल पकड़ा गया है, फोन मत काटना और किसी को मत बताना।",1,hi_script_scam,hi,Suspicious|Likely Scam,,synthetic
+"आपको 50,000 रुपये की लॉटरी लगी है, इनाम पाने के लिए 1500 रुपये शुल्क यूपीआई पर भेजें।",1,hi_script_scam,hi,Suspicious|Likely Scam,,synthetic

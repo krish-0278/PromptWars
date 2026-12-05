@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime cache & large artifacts (models/message_classifier.joblib ~89 KB is tracked)
+cache/*.json
+!cache/.gitkeep
+*.pt
+*.pth
+*.bin
+*.onnx
+*.pkl
+*.h5
+*.zip
+*.tar.gz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

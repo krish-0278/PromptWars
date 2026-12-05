@@ -1,0 +1,218 @@
+{
+  "en": {
+    "needs_native_review": true,
+    "language_name": "English",
+    "verdict_labels": {
+      "Safe": "Safe",
+      "Suspicious": "Suspicious",
+      "Likely Scam": "Likely Scam"
+    },
+    "verdict_summary_template": "{label} — Risk Score: {score}/100",
+    "disclaimer": "ScamShield gives guidance, not a guarantee. When in doubt, call 1930.",
+    "family_share_header": "ScamShield Warning — Please Check Before Acting",
+    "family_share_do_not_act": "Do NOT click any link, scan any QR code, share OTP/PIN, or pay money.",
+    "family_share_help": "If you already clicked or lost money, call 1930 immediately or report at cybercrime.gov.in.",
+    "family_share_top_reasons_label": "Key reasons:",
+    "family_share_no_reasons": "No high-risk signals found, but stay alert and never share OTP/PIN.",
+    "family_share_sample_tag": "(demo sample data)",
+    "next_steps": {
+      "Likely Scam": [
+        "Do NOT click the link, install any APK/remote-access app, scan any QR code, or send money.",
+        "Never share your OTP, UPI PIN, ATM PIN, or CVV with anyone.",
+        "If you already shared details or lost money, call 1930 (India Cybercrime Helpline) immediately.",
+        "Report the suspicious message, link, or phone number at https://cybercrime.gov.in.",
+        "To verify an account alert, call only the official customer care number printed on the back of your bank card or official bill."
+      ],
+      "Suspicious": [
+        "Pause before clicking any link, replying, or paying—verify independently first.",
+        "Contact the bank, courier, or utility using only the official number on your card, official app, or bill (not numbers inside this message).",
+        "Do NOT install any app/APK or share an OTP, PIN, or CVV.",
+        "If anything feels fraudulent, report it at https://cybercrime.gov.in or call 1930."
+      ],
+      "Safe": [
+        "No strong scam red flags were detected, though automated checks cannot guarantee 100% safety.",
+        "Still never share your OTP, PIN, or CVV with anyone, and double-check payment requests inside your official app.",
+        "If you ever suspect fraud in India, report at https://cybercrime.gov.in or call 1930."
+      ]
+    },
+    "reasons": {
+      "obfuscated_url": "Link uses disguised formatting (such as 'hxxp://' or '[.]') often used to evade filters.",
+      "shortened_url": "Uses link shortener '{domain}', hiding the real destination website.",
+      "unknown_upi_handle": "Unrecognized UPI handle '@{handle}' on '{upi_id}' (verify it is not a mistyped email or fake handle).",
+      "official_domain": "Official domain verified for {brand} ({url}).",
+      "brand_impersonation": "Non-official domain '{domain}' imitates '{brand}'.",
+      "text_link_mismatch": "Message references '{brand}' while linking to a non-official URL ({url}).",
+      "upi_brand_mismatch": "UPI payee/note references '{brand}' while using non-brand UPI ID '{upi_id}'.",
+      "suspicious_tld": "Domain '{domain}' uses '.{tld}', a top-level domain commonly abused in phishing.",
+      "young_domain": "Domain '{domain}' was registered only {age_days} days ago (under 30 days).",
+      "unknown_domain_age": "Could not check: {reason}",
+      "invalid_ssl": "TLS certificate check failed for '{domain}': {reason}",
+      "unknown_ssl": "Could not check: {reason}",
+      "cross_domain_redirect": "Link redirects away from '{init_domain}' to a different domain '{final_domain}'.",
+      "unknown_redirect": "Could not check: {reason}",
+      "rule_urgency": "Creates artificial urgency or tight deadlines to rush you into acting without verifying.",
+      "rule_fake_authority": "Claims to be police, CBI, TRAI, customs, or a bank official to intimidate or gain trust.",
+      "rule_apk_remote_app": "Asks you to install an APK file or remote screen-sharing app (a common way scammers steal OTPs and bank access).",
+      "rule_stay_on_line": "Pressures you to stay on the call or keep it secret from family—a hallmark of 'digital arrest' scams.",
+      "rule_threat_arrest_disconnection": "Threatens sudden account suspension, SIM/electricity disconnection, or arrest.",
+      "rule_payment_demand": "Requests an upfront fee, QR scan to 'receive' money, or promises unrealistic daily earnings.",
+      "rule_shortened_link": "Uses a link shortener that hides the true website domain before you click.",
+      "rule_otp_pin_demand": "Asks you to share or enter an OTP, PIN, or CVV (genuine banks and police never ask for these).",
+      "rule_job_advance_fee": "Promises a job or easy income while asking for an upfront registration/security fee (legitimate employers never charge to hire).",
+      "ml_text_classifier": "Supporting TF-IDF text model flagged scam-like phrasing (probability {prob_pct}%; capped at +{max_pts} pts).",
+      "unknown_ml": "Could not check: {reason}",
+      "official_domain_cap": "All links belong to verified official domains ({brands}) and no OTP/APK demand was found.",
+      "no_high_severity_cap": "No high-severity or critical evidence was found, so the verdict is capped at Suspicious.",
+      "score_ceiling_clamp": "Combined risk weights exceeded 100 and were clamped to the 0–100 scale.",
+      "qr_decoded_single": "Decoded 1 QR code (shown below as untrusted text; never auto-opened).",
+      "qr_decoded_multiple": "Found {count} QR codes in this image. Review every decoded payload below before trusting any.",
+      "qr_not_found": "No QR code was found in this image. Try a clearer crop or paste the text/link directly.",
+      "qr_blurry": "The image appears blurry or low-contrast, so the QR code could not be decoded. Upload a sharper image or paste the text/link.",
+      "ocr_unavailable": "Screenshot text reading isn't available on this machine. Use QR or paste text."
+    }
+  },
+  "hi": {
+    "needs_native_review": true,
+    "language_name": "हिन्दी (Hindi)",
+    "verdict_labels": {
+      "Safe": "सुरक्षित (Safe)",
+      "Suspicious": "संदिग्ध (Suspicious)",
+      "Likely Scam": "संभावित धोखाधड़ी (Likely Scam)"
+    },
+    "verdict_summary_template": "{label} — जोखिम स्कोर: {score}/100",
+    "disclaimer": "ScamShield केवल मार्गदर्शन देता है, गारंटी नहीं। किसी भी संदेह में 1930 पर कॉल करें।",
+    "family_share_header": "ScamShield चेतावनी — आगे बढ़ने से पहले जाँच लें",
+    "family_share_do_not_act": "किसी लिंक पर क्लिक न करें, QR स्कैन न करें, OTP/PIN साझा न करें और पैसे न भेजें।",
+    "family_share_help": "यदि आपने क्लिक किया है या पैसे कट गए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।",
+    "family_share_top_reasons_label": "मुख्य कारण:",
+    "family_share_no_reasons": "कोई बड़ा जोखिम संकेत नहीं मिला, फिर भी सतर्क रहें और OTP/PIN कभी साझा न करें।",
+    "family_share_sample_tag": "(demo sample data)",
+    "next_steps": {
+      "Likely Scam": [
+        "लिंक पर क्लिक न करें, कोई APK या स्क्रीन-शेयरिंग ऐप इंस्टॉल न करें, QR स्कैन न करें और पैसे न भेजें।",
+        "अपना OTP, UPI PIN, ATM PIN या CVV किसी के साथ साझा न करें।",
+        "यदि आपने जानकारी साझा की है या पैसे चले गए हैं, तो तुरंत 1930 (राष्ट्रीय साइबर हेल्पलाइन) पर कॉल करें।",
+        "संदिग्ध संदेश, लिंक या नंबर की रिपोर्ट https://cybercrime.gov.in पर करें।",
+        "खाते की जानकारी सत्यापित करने के लिए केवल अपने बैंक कार्ड के पीछे या आधिकारिक बिल पर छपे नंबर पर ही कॉल करें।"
+      ],
+      "Suspicious": [
+        "लिंक खोलने, जवाब देने या भुगतान करने से पहले रुकें और स्वतंत्र रूप से जांच करें।",
+        "बैंक, कूरियर या बिजली विभाग से केवल कार्ड, आधिकारिक ऐप या बिल पर दिए नंबर से संपर्क करें (संदेश वाले नंबर पर नहीं)।",
+        "कोई भी APK/ऐप इंस्टॉल न करें और OTP, PIN या CVV साझा न करें।",
+        "यदि कुछ भी संदिग्ध लगे तो https://cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें।"
+      ],
+      "Safe": [
+        "कोई बड़ा धोखाधड़ी संकेत नहीं मिला, हालांकि स्वचालित जांच 100% सुरक्षा की गारंटी नहीं देती।",
+        "फिर भी अपना OTP, PIN या CVV कभी साझा न करें और भुगतान अनुरोध को अपने आधिकारिक ऐप में अवश्य जांचें।",
+        "भारत में किसी भी संदेह पर https://cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें।"
+      ]
+    },
+    "reasons": {
+      "obfuscated_url": "लिंक में छिपी हुई बनावट ('hxxp://' या '[.]') है, जिसका उपयोग फ़िल्टर से बचने के लिए किया जाता है।",
+      "shortened_url": "यह छोटा लिंक '{domain}' उपयोग करता है, जो असली वेबसाइट को छिपाता है।",
+      "unknown_upi_handle": "UPI आईडी '{upi_id}' का हैंडल '@{handle}' अपरिचित है (जांचें कि यह नकली हैंडल या गलत ईमेल तो नहीं)।",
+      "official_domain": "{brand} का आधिकारिक डोमेन सत्यापित हुआ ({url})।",
+      "brand_impersonation": "गैर-आधिकारिक डोमेन '{domain}' '{brand}' की नकल कर रहा है।",
+      "text_link_mismatch": "संदेश '{brand}' का नाम लेता है लेकिन गैर-आधिकारिक लिंक ({url}) पर भेजता है।",
+      "upi_brand_mismatch": "UPI नाम/नोट में '{brand}' लिखा है, जबकि UPI आईडी '{upi_id}' उस ब्रांड की आधिकारिक आईडी नहीं है।",
+      "suspicious_tld": "डोमेन '{domain}' '.{tld}' एक्सटेंशन का उपयोग करता है, जिसका दुरुपयोग फ़िशिंग में अधिक होता है।",
+      "young_domain": "डोमेन '{domain}' केवल {age_days} दिन पहले (30 दिनों से कम) पंजीकृत हुआ है।",
+      "unknown_domain_age": "जाँच नहीं हो सकी: {reason}",
+      "invalid_ssl": "'{domain}' का SSL सुरक्षा प्रमाणपत्र अमान्य है: {reason}",
+      "unknown_ssl": "जाँच नहीं हो सकी: {reason}",
+      "cross_domain_redirect": "यह लिंक '{init_domain}' से किसी दूसरे डोमेन '{final_domain}' पर रीडायरेक्ट करता है।",
+      "unknown_redirect": "जाँच नहीं हो सकी: {reason}",
+      "rule_urgency": "बिना सोचे-समझे कार्रवाई कराने के लिए कृत्रिम जल्दबाजी या समय-सीमा का दबाव बनाया गया है।",
+      "rule_fake_authority": "डराने या भरोसा जीतने के लिए पुलिस, CBI, TRAI, कस्टम या बैंक अधिकारी होने का दावा किया गया है।",
+      "rule_apk_remote_app": "APK फ़ाइल या स्क्रीन-शेयरिंग ऐप इंस्टॉल करने को कहा गया है (इससे ठग OTP और बैंक एक्सेस चुराते हैं)।",
+      "rule_stay_on_line": "कॉल न काटने या परिवार से छिपाने का दबाव डाला गया है — यह 'डिजिटल अरेस्ट' ठगी का संकेत है।",
+      "rule_threat_arrest_disconnection": "खाता बंद होने, सिम/बिजली कटने या गिरफ्तारी की धमकी दी गई है।",
+      "rule_payment_demand": "अग्रिम शुल्क, पैसे 'पाने' के लिए QR स्कैन, या अवास्तविक दैनिक कमाई का झांसा दिया गया है।",
+      "rule_shortened_link": "क्लिक करने से पहले असली वेबसाइट छिपाने वाला छोटा लिंक उपयोग किया गया है।",
+      "rule_otp_pin_demand": "OTP, PIN या CVV मांग रहा है (असली बैंक या पुलिस ये कभी नहीं मांगते)।",
+      "rule_job_advance_fee": "नौकरी या कमाई का वादा करके पंजीकरण/सिक्योरिटी शुल्क मांगा गया है (सच्ची कंपनियां भर्ती के लिए पैसे नहीं लेतीं)।",
+      "ml_text_classifier": "सहायक टेक्स्ट मॉडल ने ठगी जैसे शब्दों की पहचान की (संभावना {prob_pct}%; अधिकतम +{max_pts} अंक)।",
+      "unknown_ml": "जाँच नहीं हो सकी: {reason}",
+      "official_domain_cap": "सभी लिंक सत्यापित आधिकारिक डोमेन ({brands}) के हैं और कोई OTP/APK मांग नहीं मिली।",
+      "no_high_severity_cap": "कोई उच्च-जोखिम संकेत नहीं मिला, इसलिए परिणाम को 'संदिग्ध' तक सीमित रखा गया है।",
+      "score_ceiling_clamp": "कुल जोखिम अंक 100 से अधिक थे, जिन्हें 0–100 पैमाने पर सीमित किया गया।",
+      "qr_decoded_single": "1 QR कोड पढ़ा गया (नीचे अविश्वसनीय टेक्स्ट के रूप में दिखाया गया है; अपने-आप नहीं खोला गया)।",
+      "qr_decoded_multiple": "इस छवि में {count} QR कोड मिले। किसी पर भरोसा करने से पहले सभी को जांचें।",
+      "qr_not_found": "इस छवि में कोई QR कोड नहीं मिला। साफ फोटो अपलोड करें या टेक्स्ट पेस्ट करें।",
+      "qr_blurry": "छवि धुंधली है, इसलिए QR कोड पढ़ा नहीं जा सका। साफ फोटो अपलोड करें या लिंक पेस्ट करें।",
+      "ocr_unavailable": "इस मशीन पर स्क्रीनशॉट टेक्स्ट पढ़ना उपलब्ध नहीं है। QR का उपयोग करें या टेक्स्ट पेस्ट करें।"
+    }
+  },
+  "kn": {
+    "needs_native_review": true,
+    "language_name": "ಕನ್ನಡ (Kannada)",
+    "verdict_labels": {
+      "Safe": "ಸುರಕ್ಷಿತ (Safe)",
+      "Suspicious": "ಸಂಶಯಾಸ್ಪದ (Suspicious)",
+      "Likely Scam": "ವಂಚನೆಯ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು (Likely Scam)"
+    },
+    "verdict_summary_template": "{label} — ಅಪಾಯದ ಅಂಕ: {score}/100",
+    "disclaimer": "ScamShield ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ, ಖಾತರಿಯಲ್ಲ. ಯಾವುದೇ ಸಂದೇಹವಿದ್ದರೆ 1930 ಗೆ ಕರೆ ಮಾಡಿ.",
+    "family_share_header": "ScamShield ಎಚ್ಚರಿಕೆ — ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ",
+    "family_share_do_not_act": "ಯಾವುದೇ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಡಿ, OTP/PIN ಹಂಚಿಕೊಳ್ಳಬೇಡಿ ಮತ್ತು ಹಣ ಕಳುಹಿಸಬೇಡಿ.",
+    "family_share_help": "ನೀವು ಈಗಾಗಲೇ ಕ್ಲಿಕ್ ಮಾಡಿದ್ದರೆ ಅಥವಾ ಹಣ ಕಳೆದುಕೊಂಡಿದ್ದರೆ ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ cybercrime.gov.in ನಲ್ಲಿ ದೂರು ನೀಡಿ.",
+    "family_share_top_reasons_label": "ಪ್ರಮುಖ ಕಾರಣಗಳು:",
+    "family_share_no_reasons": "ದೊಡ್ಡ ವಂಚನೆಯ ಸೂಚನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ, ಆದರೂ ಎಚ್ಚರದಿಂದಿರಿ ಮತ್ತು OTP/PIN ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+    "family_share_sample_tag": "(demo sample data)",
+    "next_steps": {
+      "Likely Scam": [
+        "ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, APK ಅಥವಾ ಸ್ಕ್ರೀನ್-ಶೇರಿಂಗ್ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ, QR ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಡಿ ಮತ್ತು ಹಣ ಕಳುಹಿಸಬೇಡಿ.",
+        "ನಿಮ್ಮ OTP, UPI PIN, ATM PIN ಅಥವಾ CVV ಅನ್ನು ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+        "ನೀವು ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಂಡಿದ್ದರೆ ಅಥವಾ ಹಣ ಕಳೆದುಕೊಂಡಿದ್ದರೆ ತಕ್ಷಣ 1930 (ಸೈಬರ್ ಕ್ರೈಮ್ ಸಹಾಯವಾಣಿ) ಗೆ ಕರೆ ಮಾಡಿ.",
+        "ಸಂಶಯಾಸ್ಪದ ಸಂದೇಶ, ಲಿಂಕ್ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು https://cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ.",
+        "ಖಾತೆಯ ಎಚ್ಚರಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಕಾರ್ಡ್ ಹಿಂಭಾಗ ಅಥವಾ ಅಧಿಕೃತ ಬಿಲ್‌ನಲ್ಲಿರುವ ಸಂಖ್ಯೆಗೆ ಮಾತ್ರ ಕರೆ ಮಾಡಿ."
+      ],
+      "Suspicious": [
+        "ಲಿಂಕ್ ತೆರೆಯುವ, ಉತ್ತರಿಸುವ ಅಥವಾ ಪಾವತಿಸುವ ಮೊದಲು ನಿಲ್ಲಿಸಿ ಮತ್ತು ಸ್ವತಂತ್ರವಾಗಿ ಪರಿಶೀಲಿಸಿ.",
+        "ಬ್ಯಾಂಕ್, ಕೊರಿಯರ್ ಅಥವಾ ವಿದ್ಯುತ್ ಇಲಾಖೆಯನ್ನು ಕಾರ್ಡ್, ಅಧಿಕೃತ ಆ್ಯಪ್ ಅಥವಾ ಬಿಲ್ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಮಾತ್ರ ಸಂಪರ್ಕಿಸಿ (ಸಂದೇಶದಲ್ಲಿರುವ ಸಂಖ್ಯೆಗಲ್ಲ).",
+        "ಯಾವುದೇ APK/ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ ಮತ್ತು OTP, PIN ಅಥವಾ CVV ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+        "ಯಾವುದೇ ಮೋಸದ ಅನುಮಾನವಿದ್ದರೆ https://cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ ಅಥವಾ 1930 ಗೆ ಕರೆ ಮಾಡಿ."
+      ],
+      "Safe": [
+        "ದೊಡ್ಡ ವಂಚನೆಯ ಲಕ್ಷಣಗಳು ಕಂಡುಬಂದಿಲ್ಲ, ಆದರೆ ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ 100% ಸುರಕ್ಷತೆಯ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ.",
+        "ಆದರೂ OTP, PIN ಅಥವಾ CVV ಅನ್ನು ಯಾರಿಗೂ ನೀಡಬೇಡಿ ಮತ್ತು ಪಾವತಿ ವಿನಂತಿಗಳನ್ನು ನಿಮ್ಮ ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+        "ಭಾರತದಲ್ಲಿ ಯಾವುದೇ ವಂಚನೆಯ ಶಂಕೆ ಇದ್ದರೆ https://cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ ಅಥವಾ 1930 ಗೆ ಕರೆ ಮಾಡಿ."
+      ]
+    },
+    "reasons": {
+      "obfuscated_url": "ಲಿಂಕ್‌ನಲ್ಲಿ ಮರೆಮಾಚಿದ ರೂಪ ('hxxp://' ಅಥವಾ '[.]') ಬಳಸಲಾಗಿದೆ; ಇದು ಫಿಲ್ಟರ್‌ಗಳಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಲು ಬಳಸುವ ತಂತ್ರವಾಗಿದೆ.",
+      "shortened_url": "ನಿಜವಾದ ವೆಬ್‌ಸೈಟ್ ಮರೆಮಾಡುವ '{domain}' ಚಿಕ್ಕ ಲಿಂಕ್ ಬಳಸಲಾಗಿದೆ.",
+      "unknown_upi_handle": "'{upi_id}' ನಲ್ಲಿರುವ '@{handle}' UPI ಹ್ಯಾಂಡಲ್ ಪರಿಚಿತವಲ್ಲ (ನಕಲಿ ಹ್ಯಾಂಡಲ್ ಅಥವಾ ತಪ್ಪು ಇಮೇಲ್ ಅಲ್ಲವೇ ಎಂದು ಪರಿಶೀಲಿಸಿ).",
+      "official_domain": "{brand} ನ ಅಧಿಕೃತ ಡೊಮೇನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ ({url}).",
+      "brand_impersonation": "ಅಧಿಕೃತವಲ್ಲದ '{domain}' ಡೊಮೇನ್ '{brand}' ಹೆಸರನ್ನು ಅನುಕರಿಸುತ್ತಿದೆ.",
+      "text_link_mismatch": "ಸಂದೇಶವು '{brand}' ಹೆಸರನ್ನು ಉಲ್ಲೇಖಿಸಿ ಅಧಿಕೃತವಲ್ಲದ ಲಿಂಕ್ ({url}) ಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ.",
+      "upi_brand_mismatch": "UPI ಪಾವತಿದಾರರ ಹೆಸರು/ಟಿಪ್ಪಣಿಯಲ್ಲಿ '{brand}' ಇದೆ, ಆದರೆ UPI ಐಡಿ '{upi_id}' ಆ ಬ್ರ್ಯಾಂಡ್‌ನ ಅಧಿಕೃತ ಹ್ಯಾಂಡಲ್ ಅಲ್ಲ.",
+      "suspicious_tld": "'{domain}' ಡೊಮೇನ್ '.{tld}' ವಿಸ್ತರಣೆಯನ್ನು ಬಳಸುತ್ತದೆ; ಫಿಶಿಂಗ್ ವಂಚನೆಗಳಲ್ಲಿ ಇದು ಹೆಚ್ಚು ಬಳಕೆಯಾಗುತ್ತದೆ.",
+      "young_domain": "'{domain}' ಡೊಮೇನ್ ಕೇವಲ {age_days} ದಿನಗಳ ಹಿಂದೆ (30 ದಿನಗಳೊಳಗೆ) ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ.",
+      "unknown_domain_age": "ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {reason}",
+      "invalid_ssl": "'{domain}' ನ SSL ಭದ್ರತಾ ಪ್ರಮಾಣಪತ್ರ ವಿಫಲವಾಗಿದೆ: {reason}",
+      "unknown_ssl": "ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {reason}",
+      "cross_domain_redirect": "ಈ ಲಿಂಕ್ '{init_domain}' ನಿಂದ ಬೇರೆ ಡೊಮೇನ್ '{final_domain}' ಗೆ ಮರುನಿರ್ದೇಶಿಸುತ್ತದೆ.",
+      "unknown_redirect": "ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {reason}",
+      "rule_urgency": "ಪರಿಶೀಲಿಸದೆ ತಕ್ಷಣ ಕ್ರಮ ಕೈಗೊಳ್ಳುವಂತೆ ಕೃತಕ ತುರ್ತು ಒತ್ತಡ ಹೇರಲಾಗಿದೆ.",
+      "rule_fake_authority": "ಭಯಪಡಿಸಲು ಅಥವಾ ನಂಬಿಕೆ ಗಳಿಸಲು ಪೊಲೀಸ್, CBI, TRAI, ಕಸ್ಟಮ್ಸ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ಅಧಿಕಾರಿ ಎಂದು ಹೇಳಿಕೊಳ್ಳಲಾಗಿದೆ.",
+      "rule_apk_remote_app": "APK ಫೈಲ್ ಅಥವಾ ಸ್ಕ್ರೀನ್-ಶೇರಿಂಗ್ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಕೇಳಲಾಗಿದೆ (OTP ಕದಿಯುವ ಸಾಮಾನ್ಯ ವಿಧಾನ).",
+      "rule_stay_on_line": "ಕರೆ ಕಟ್ ಮಾಡಬೇಡಿ ಅಥವಾ ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸಬೇಡಿ ಎಂದು ಒತ್ತಡ ಹೇರಲಾಗಿದೆ — ಇದು 'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್' ವಂಚನೆಯ ಲಕ್ಷಣವಾಗಿದೆ.",
+      "rule_threat_arrest_disconnection": "ಖಾತೆ ಸ್ಥಗಿತ, ಸಿಮ್/ವಿದ್ಯುತ್ ಕಡಿತ ಅಥವಾ ಬಂಧನದ ಬೆದರಿಕೆ ಹಾಕಲಾಗಿದೆ.",
+      "rule_payment_demand": "ಮುಂಗಡ ಶುಲ್ಕ, ಹಣ 'ಪಡೆಯಲು' QR ಸ್ಕ್ಯಾನ್ ಅಥವಾ ಅತಿಯಾದ ದೈನಂದಿನ ಆದಾಯದ ಆಸೆ ತೋರಿಸಲಾಗಿದೆ.",
+      "rule_shortened_link": "ಕ್ಲಿಕ್ ಮಾಡುವ ಮೊದಲು ನಿಜವಾದ ವೆಬ್‌ಸೈಟ್ ಮರೆಮಾಡುವ ಚಿಕ್ಕ ಲಿಂಕ್ ಬಳಸಲಾಗಿದೆ.",
+      "rule_otp_pin_demand": "OTP, PIN ಅಥವಾ CVV ಕೇಳಲಾಗುತ್ತಿದೆ (ನಿಜವಾದ ಬ್ಯಾಂಕ್‌ಗಳು ಮತ್ತು ಪೊಲೀಸರು ಇದನ್ನು ಎಂದಿಗೂ ಕೇಳುವುದಿಲ್ಲ).",
+      "rule_job_advance_fee": "ಕೆಲಸ ಅಥವಾ ಸುಲಭ ಆದಾಯದ ಭರವಸೆ ನೀಡಿ ನೋಂದಣಿ/ಭದ್ರತಾ ಶುಲ್ಕ ಕೇಳಲಾಗಿದೆ (ನಿಜವಾದ ಕಂಪನಿಗಳು ಉದ್ಯೋಗಕ್ಕೆ ಹಣ ಕೇಳುವುದಿಲ್ಲ).",
+      "ml_text_classifier": "ಸಹಾಯಕ ಪಠ್ಯ ಮಾದರಿ ವಂಚನೆಯಂತಹ ಪದಗಳನ್ನು ಗುರುತಿಸಿದೆ (ಸಾಧ್ಯತೆ {prob_pct}%; ಗರಿಷ್ಠ +{max_pts} ಅಂಕ).",
+      "unknown_ml": "ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {reason}",
+      "official_domain_cap": "ಎಲ್ಲಾ ಲಿಂಕ್‌ಗಳು ದೃಢೀಕೃತ ಅಧಿಕೃತ ಡೊಮೇನ್‌ಗಳಾಗಿವೆ ({brands}) ಮತ್ತು ಯಾವುದೇ OTP/APK ಬೇಡಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "no_high_severity_cap": "ಯಾವುದೇ ತೀವ್ರ ಅಪಾಯದ ಸೂಚನೆ ಸಿಗದ ಕಾರಣ ತೀರ್ಪನ್ನು 'ಸಂಶಯಾಸ್ಪದ' ಮಟ್ಟಕ್ಕೆ ಸೀಮಿತಗೊಳಿಸಲಾಗಿದೆ.",
+      "score_ceiling_clamp": "ಒಟ್ಟು ಅಪಾಯದ ಅಂಕಗಳು 100 ಮೀರಿದ್ದರಿಂದ 0–100 ಮಿತಿಗೆ ಇಳಿಸಲಾಗಿದೆ.",
+      "qr_decoded_single": "1 QR ಕೋಡ್ ಓದಲಾಗಿದೆ (ಕೆಳಗೆ ಅಪರಿಚಿತ ಪಠ್ಯವಾಗಿ ತೋರಿಸಲಾಗಿದೆ; ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆರೆಯಲಾಗಿಲ್ಲ).",
+      "qr_decoded_multiple": "ಈ ಚಿತ್ರದಲ್ಲಿ {count} QR ಕೋಡ್‌ಗಳು ಕಂಡುಬಂದಿವೆ. ನಂಬುವ ಮೊದಲು ಎಲ್ಲವನ್ನೂ ಪರಿಶೀಲಿಸಿ.",
+      "qr_not_found": "ಈ ಚಿತ್ರದಲ್ಲಿ ಯಾವುದೇ QR ಕೋಡ್ ಕಂಡುಬಂದಿಲ್ಲ. ಸ್ಪಷ್ಟ ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಪಠ್ಯವನ್ನು ಪೇಸ್ಟ್ ಮಾಡಿ.",
+      "qr_blurry": "ಚಿತ್ರವು ಮಸುಕಾಗಿದೆ, ಆದ್ದರಿಂದ QR ಕೋಡ್ ಓದಲಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ.",
+      "ocr_unavailable": "ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಪಠ್ಯ ಓದುವ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ. QR ಬಳಸಿ ಅಥವಾ ಪಠ್ಯವನ್ನು ಪೇಸ್ಟ್ ಮಾಡಿ."
+    }
+  }
+}
